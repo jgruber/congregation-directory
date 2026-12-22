@@ -29,25 +29,45 @@
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" crossorigin="anonymous"></script>
   <script src="https://accounts.google.com/gsi/client" async></script>
   <style>
-    /* Theme CSS variables */
-    :root                { --p:#3b82f6; --ph:#2563eb; --pl:#eff6ff; --pr:#93c5fd; }
-    html[data-theme=indigo] { --p:#6366f1; --ph:#4338ca; --pl:#eef2ff; --pr:#a5b4fc; }
-    html[data-theme=green]  { --p:#22c55e; --ph:#15803d; --pl:#f0fdf4; --pr:#86efac; }
-    html[data-theme=purple] { --p:#a855f7; --ph:#7e22ce; --pl:#faf5ff; --pr:#d8b4fe; }
-    html[data-theme=orange] { --p:#f97316; --ph:#c2410c; --pl:#fff7ed; --pr:#fdba74; }
-    html[data-theme=rose]   { --p:#f43f5e; --ph:#be123c; --pl:#fff1f2; --pr:#fda4af; }
+    /* Theme CSS variables (Tailwind 500 / 700 / 50 / 300); blue is the default */
+    :root                  { --p:#3b82f6; --ph:#2563eb; --pl:#eff6ff; --pr:#93c5fd; }
+    html[data-theme=red]   { --p:#ef4444; --ph:#b91c1c; --pl:#fef2f2; --pr:#fca5a5; }
+    html[data-theme=rose]  { --p:#f43f5e; --ph:#be123c; --pl:#fff1f2; --pr:#fda4af; }
+    html[data-theme=pink]  { --p:#ec4899; --ph:#be185d; --pl:#fdf2f8; --pr:#f9a8d4; }
+    html[data-theme=fuchsia]{ --p:#d946ef; --ph:#a21caf; --pl:#fdf4ff; --pr:#f0abfc; }
+    html[data-theme=purple]{ --p:#a855f7; --ph:#7e22ce; --pl:#faf5ff; --pr:#d8b4fe; }
+    html[data-theme=indigo]{ --p:#6366f1; --ph:#4338ca; --pl:#eef2ff; --pr:#a5b4fc; }
+    html[data-theme=sky]   { --p:#0ea5e9; --ph:#0369a1; --pl:#f0f9ff; --pr:#7dd3fc; }
+    html[data-theme=cyan]  { --p:#06b6d4; --ph:#0e7490; --pl:#ecfeff; --pr:#67e8f9; }
+    html[data-theme=teal]  { --p:#14b8a6; --ph:#0f766e; --pl:#f0fdfa; --pr:#5eead4; }
+    html[data-theme=emerald]{ --p:#10b981; --ph:#047857; --pl:#ecfdf5; --pr:#6ee7b7; }
+    html[data-theme=green] { --p:#22c55e; --ph:#15803d; --pl:#f0fdf4; --pr:#86efac; }
+    html[data-theme=amber] { --p:#f59e0b; --ph:#b45309; --pl:#fffbeb; --pr:#fcd34d; }
+    html[data-theme=orange]{ --p:#f97316; --ph:#c2410c; --pl:#fff7ed; --pr:#fdba74; }
+    html[data-theme=slate] { --p:#64748b; --ph:#334155; --pl:#f8fafc; --pr:#cbd5e1; }
 
     /* Neutral scale behind every Tailwind gray-* class (RGB channels so /90 etc. work).
-       Light mode and the blue theme use Tailwind's own gray, which leans blue; in dark
-       mode the other themes swap in the same lightness/chroma steps at the theme's hue,
-       so the dark backgrounds pick up the accent colour instead of always being blue. */
+       Light mode uses Tailwind's own gray. In dark mode each theme swaps in the same
+       lightness steps at the theme's hue, with enough chroma that the dark backgrounds
+       carry the accent's tint. Generated in OKLCH and kept in the sRGB gamut by lowering
+       chroma rather than clipping, so the hue holds (e.g. orange stays burnt orange). */
     :root { --g50:249 250 251; --g100:243 244 246; --g200:229 231 235; --g300:209 213 219; --g400:156 163 175;
             --g500:107 114 128; --g600:75 85 99; --g700:55 65 81; --g800:31 41 55; --g900:17 24 39; --g950:3 7 18; }
-    html.dark[data-theme=indigo] { --g50:250 250 251; --g100:243 244 246; --g200:230 231 235; --g300:211 212 220; --g400:157 160 175; --g500:109 113 130; --g600:80 83 101; --g700:60 63 83; --g800:36 39 57; --g900:20 23 40; --g950:5 6 18; }
-    html.dark[data-theme=green] { --g50:249 250 249; --g100:243 245 243; --g200:228 232 229; --g300:208 215 209; --g400:151 165 153; --g500:103 119 106; --g600:73 89 75; --g700:52 70 55; --g800:28 45 32; --g900:12 29 16; --g950:2 10 3; }
-    html.dark[data-theme=purple] { --g50:250 250 251; --g100:244 244 246; --g200:232 230 234; --g300:214 211 218; --g400:163 157 172; --g500:117 110 127; --g600:88 80 98; --g700:68 60 79; --g800:44 36 54; --g900:28 20 37; --g950:10 5 16; }
-    html.dark[data-theme=orange] { --g50:251 250 249; --g100:246 243 242; --g200:235 230 228; --g300:219 211 207; --g400:173 157 149; --g500:128 109 100; --g600:99 79 70; --g700:80 59 49; --g800:54 35 26; --g900:37 19 10; --g950:16 4 1; }
-    html.dark[data-theme=rose] { --g50:251 249 250; --g100:246 243 243; --g200:235 230 230; --g300:219 210 210; --g400:174 155 156; --g500:129 108 108; --g600:100 78 78; --g700:81 57 58; --g800:55 34 35; --g900:38 17 19; --g950:17 4 4; }
+    html.dark[data-theme=red] { --g50:252 249 249; --g100:249 242 242; --g200:238 229 227; --g300:224 209 207; --g400:179 154 150; --g500:138 104 100; --g600:111 73 68; --g700:91 52 48; --g800:63 29 25; --g900:44 13 11; --g950:20 2 2; }
+    html.dark[data-theme=rose] { --g50:252 249 250; --g100:248 242 244; --g200:237 229 230; --g300:223 209 212; --g400:177 154 159; --g500:135 104 112; --g600:107 73 82; --g700:88 53 62; --g800:60 29 38; --g900:41 14 23; --g950:18 2 6; }
+    html.dark[data-theme=pink] { --g50:252 249 250; --g100:247 242 245; --g200:237 229 232; --g300:222 209 214; --g400:175 154 163; --g500:133 105 117; --g600:105 73 88; --g700:86 53 68; --g800:59 30 44; --g900:39 15 27; --g950:17 3 9; }
+    html.dark[data-theme=fuchsia] { --g50:251 249 251; --g100:246 243 246; --g200:234 229 235; --g300:218 210 219; --g400:169 155 171; --g500:125 106 128; --g600:97 75 100; --g700:78 55 81; --g800:52 32 55; --g900:34 16 37; --g950:14 3 16; }
+    html.dark[data-theme=purple] { --g50:250 250 252; --g100:245 243 247; --g200:232 230 237; --g300:215 210 222; --g400:164 157 175; --g500:118 109 134; --g600:89 78 106; --g700:70 58 87; --g800:45 34 61; --g900:29 18 41; --g950:10 4 19; }
+    html.dark[data-theme=indigo] { --g50:249 250 252; --g100:243 244 248; --g200:229 231 238; --g300:210 212 224; --g400:156 159 178; --g500:108 112 138; --g600:77 82 111; --g700:57 62 92; --g800:34 38 65; --g900:19 22 45; --g950:5 6 21; }
+    html.dark[data-theme=blue] { --g50:249 250 252; --g100:242 244 248; --g200:228 231 238; --g300:207 213 224; --g400:151 161 179; --g500:101 114 138; --g600:70 84 111; --g700:49 65 92; --g800:27 40 65; --g900:12 24 45; --g950:2 7 21; }
+    html.dark[data-theme=sky] { --g50:248 250 252; --g100:241 245 248; --g200:225 232 237; --g300:204 215 222; --g400:145 164 176; --g500:92 118 135; --g600:58 88 108; --g700:36 68 89; --g800:12 44 62; --g900:0 27 43; --g950:0 8 18; }
+    html.dark[data-theme=cyan] { --g50:248 251 251; --g100:240 245 246; --g200:224 233 235; --g300:202 216 219; --g400:141 166 170; --g500:86 121 127; --g600:50 92 99; --g700:25 72 80; --g800:0 47 53; --g900:0 29 33; --g950:0 9 12; }
+    html.dark[data-theme=teal] { --g50:248 251 250; --g100:240 245 244; --g200:224 233 232; --g300:202 216 214; --g400:142 167 163; --g500:87 122 117; --g600:51 93 88; --g700:26 73 68; --g800:0 48 43; --g900:0 30 26; --g950:0 10 8; }
+    html.dark[data-theme=emerald] { --g50:248 251 249; --g100:241 245 243; --g200:226 233 229; --g300:204 216 210; --g400:146 166 156; --g500:93 122 107; --g600:59 93 77; --g700:36 73 57; --g800:11 48 33; --g900:0 31 18; --g950:0 11 5; }
+    html.dark[data-theme=green] { --g50:249 251 249; --g100:242 245 242; --g200:227 233 227; --g300:207 216 207; --g400:150 166 150; --g500:100 120 100; --g600:67 91 68; --g700:47 72 47; --g800:23 47 24; --g900:9 30 10; --g950:1 11 1; }
+    html.dark[data-theme=amber] { --g50:251 250 247; --g100:247 244 238; --g200:236 230 222; --g300:220 212 198; --g400:173 159 135; --g500:130 111 79; --g600:102 80 42; --g700:83 60 15; --g800:55 37 1; --g900:35 22 0; --g950:13 6 0; }
+    html.dark[data-theme=orange] { --g50:253 249 247; --g100:249 243 238; --g200:240 229 222; --g300:226 209 198; --g400:182 154 136; --g500:142 105 80; --g600:115 73 43; --g700:95 52 18; --g800:65 29 0; --g900:42 16 0; --g950:17 4 0; }
+    html.dark[data-theme=slate] { --g50:249 250 251; --g100:243 244 246; --g200:229 231 234; --g300:210 213 218; --g400:155 161 169; --g500:107 115 125; --g600:76 85 96; --g700:56 65 77; --g800:33 41 51; --g900:18 25 34; --g950:4 8 14; }
 
     .btn-primary { background-color: var(--p); }
     .btn-primary:hover { background-color: var(--ph); }
@@ -1215,12 +1235,21 @@ function dbLog(label, sql, params) {
 }
 
 const THEMES = {
-  blue:   { label:'Blue',   hex:'#3b82f6' },
-  indigo: { label:'Indigo', hex:'#6366f1' },
-  green:  { label:'Green',  hex:'#22c55e' },
-  purple: { label:'Purple', hex:'#a855f7' },
-  orange: { label:'Orange', hex:'#f97316' },
-  rose:   { label:'Rose',   hex:'#f43f5e' },
+  red:     { label:'Red',     hex:'#ef4444' },
+  rose:    { label:'Rose',    hex:'#f43f5e' },
+  pink:    { label:'Pink',    hex:'#ec4899' },
+  fuchsia: { label:'Fuchsia', hex:'#d946ef' },
+  purple:  { label:'Purple',  hex:'#a855f7' },
+  indigo:  { label:'Indigo',  hex:'#6366f1' },
+  blue:    { label:'Blue',    hex:'#3b82f6' },
+  sky:     { label:'Sky',     hex:'#0ea5e9' },
+  cyan:    { label:'Cyan',    hex:'#06b6d4' },
+  teal:    { label:'Teal',    hex:'#14b8a6' },
+  emerald: { label:'Emerald', hex:'#10b981' },
+  green:   { label:'Green',   hex:'#22c55e' },
+  amber:   { label:'Amber',   hex:'#f59e0b' },
+  orange:  { label:'Orange',  hex:'#f97316' },
+  slate:   { label:'Slate',   hex:'#64748b' },
 };
 
 const TAG_COLORS = {
