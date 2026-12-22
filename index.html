@@ -3690,6 +3690,13 @@ function applyTheme() {
   document.documentElement.setAttribute('data-theme', settings.theme || 'blue');
   if (settings.darkMode) document.documentElement.classList.add('dark');
   else                   document.documentElement.classList.remove('dark');
+  // Title bar of the installed app (and Android's status bar): the accent colour in
+  // light mode, the header's tinted dark surface in dark mode. Chrome follows changes
+  // to this meta tag live; manifest.json's theme_color only covers the first paint.
+  const css = getComputedStyle(document.documentElement);
+  document.querySelector('meta[name=theme-color]').content = settings.darkMode
+    ? `rgb(${css.getPropertyValue('--g900').trim().split(/\s+/).join(',')})`
+    : css.getPropertyValue('--p').trim();
 }
 
 function renderThemePicker() {

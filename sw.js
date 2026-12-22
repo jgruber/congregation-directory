@@ -1,7 +1,7 @@
 // Bump VERSION with every release. The browser compares sw.js byte for byte, so
 // a new version installs in the background, precaches the new files, and waits
 // until the user taps Reload on the page's "Update available" banner.
-const VERSION = 'v7';
+const VERSION = 'v8';
 const CACHE = `cong-dir-${VERSION}`;
 
 // This site's files the app needs to start with no network. index.html is also
