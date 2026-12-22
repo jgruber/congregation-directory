@@ -37,6 +37,18 @@
     html[data-theme=orange] { --p:#f97316; --ph:#c2410c; --pl:#fff7ed; --pr:#fdba74; }
     html[data-theme=rose]   { --p:#f43f5e; --ph:#be123c; --pl:#fff1f2; --pr:#fda4af; }
 
+    /* Neutral scale behind every Tailwind gray-* class (RGB channels so /90 etc. work).
+       Light mode and the blue theme use Tailwind's own gray, which leans blue; in dark
+       mode the other themes swap in the same lightness/chroma steps at the theme's hue,
+       so the dark backgrounds pick up the accent colour instead of always being blue. */
+    :root { --g50:249 250 251; --g100:243 244 246; --g200:229 231 235; --g300:209 213 219; --g400:156 163 175;
+            --g500:107 114 128; --g600:75 85 99; --g700:55 65 81; --g800:31 41 55; --g900:17 24 39; --g950:3 7 18; }
+    html.dark[data-theme=indigo] { --g50:250 250 251; --g100:243 244 246; --g200:230 231 235; --g300:211 212 220; --g400:157 160 175; --g500:109 113 130; --g600:80 83 101; --g700:60 63 83; --g800:36 39 57; --g900:20 23 40; --g950:5 6 18; }
+    html.dark[data-theme=green] { --g50:249 250 249; --g100:243 245 243; --g200:228 232 229; --g300:208 215 209; --g400:151 165 153; --g500:103 119 106; --g600:73 89 75; --g700:52 70 55; --g800:28 45 32; --g900:12 29 16; --g950:2 10 3; }
+    html.dark[data-theme=purple] { --g50:250 250 251; --g100:244 244 246; --g200:232 230 234; --g300:214 211 218; --g400:163 157 172; --g500:117 110 127; --g600:88 80 98; --g700:68 60 79; --g800:44 36 54; --g900:28 20 37; --g950:10 5 16; }
+    html.dark[data-theme=orange] { --g50:251 250 249; --g100:246 243 242; --g200:235 230 228; --g300:219 211 207; --g400:173 157 149; --g500:128 109 100; --g600:99 79 70; --g700:80 59 49; --g800:54 35 26; --g900:37 19 10; --g950:16 4 1; }
+    html.dark[data-theme=rose] { --g50:251 249 250; --g100:246 243 243; --g200:235 230 230; --g300:219 210 210; --g400:174 155 156; --g500:129 108 108; --g600:100 78 78; --g700:81 57 58; --g800:55 34 35; --g900:38 17 19; --g950:17 4 4; }
+
     .btn-primary { background-color: var(--p); }
     .btn-primary:hover { background-color: var(--ph); }
     .text-primary { color: var(--p); }
@@ -64,7 +76,7 @@
     .filter-btn { padding:3px 10px; font-size:.75rem; line-height:1.25rem; border-radius:9999px;
                   border:1px solid #e5e7eb; background:transparent; color:#6b7280;
                   transition:all .15s; cursor:pointer; white-space:nowrap; }
-    .dark .filter-btn { border-color:#374151; color:#9ca3af; }
+    .dark .filter-btn { border-color:rgb(var(--g700)); color:rgb(var(--g400)); }
     .filter-btn:hover { border-color:var(--p); color:var(--p); }
     .filter-btn.active { background:var(--p); border-color:var(--p); color:#fff; }
 
@@ -97,7 +109,9 @@
   <script>
     tailwind.config = {
       darkMode: 'class',
-      theme: { extend: {} }
+      theme: { extend: { colors: { gray: Object.fromEntries(
+        [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
+          .map(k => [k, `rgb(var(--g${k}) / <alpha-value>)`])) } } }
     };
   </script>
 </head>
